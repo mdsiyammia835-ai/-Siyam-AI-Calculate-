@@ -1,0 +1,168 @@
+              
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siyam AI Calculator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ background:#080b20;color:white;Calculator</title>
+ font-family:Arial,sans-serif;
+}
+h1{text-align:center;color:#16baff}
+h2{color:#a88bff}
+.display{
+ background:#15152f;padding:25px;
+ border:2px solid #6545ff;
+ border-radius:18px;text-align:right;
+ font-size:38px;min-height:90px;
+ overflow-wrap:anywhere;
+}
+.keys{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;margin-top:15px;
+}
+button{
+ padding:19px 5px;border:0;
+ border-radius:13px;
+ background:#202653;color:white;
+ font-size:23px;font-weight:bold;
+}
+.op{background:#6325ef}
+.clear{background:#e52270}
+.equal{background:#078cff}
+.chat{
+ margin-top:25px;padding:15px;
+ background:#15152f;border-radius:18px;
+}
+#answer{
+ min-height:65px;padding:12px;
+ background:#25264c;border-radius:12px;
+ margin:10px 0;
+}
+input{
+ width:100%;padding:14px;
+ border-radius:12px;border:1px solid #7355ff;
+ background:#10132c;color:white;
+ font-size:17px;
+}
+.send{
+ width:100%;margin-top:10px;
+ background:#087cff;
+}
+</style>
+</head>
+<body>
+
+<h1>💙 Siyam AI Calculator</h1>
+<p style="text-align:center">Calculate • Learn • Grow</p>
+
+<div class="display" id="display">0</div>
+
+<div class="keys">
+<button class="clear" onclick="clearAll()">C</button>
+<button onclick="back()">⌫</button>
+<button onclick="percent()">%</button>
+<button class="op" onclick="operator('/')">÷</button>
+
+<button onclick="number('7')">7</button>
+<button onclick="number('8')">8</button>
+<button onclick="number('9')">9</button>
+<button class="op" onclick="operator('*')">×</button>
+
+<button onclick="number('4')">4</button>
+<button onclick="number('5')">5</button>
+<button onclick="number('6')">6</button>
+<button class="op" onclick="operator('-')">−</button>
+
+<button onclick="number('1')">1</button>
+<button onclick="number('2')">2</button>
+<button onclick="number('3')">3</button>
+<button class="op" onclick="operator('+')">+</button>
+
+<button onclick="number('0')">0</button>
+<button onclick="decimal()">.</button>
+<button class="equal" style="grid-column:span 2"
+onclick="calculate()">=</button>
+</div>
+
+<div class="chat">
+<h2>🤖 Siyam AI Assistant</h2>
+<div id="answer">হ্যালো! আমি তোমার AI Assistant।</div>
+<input id="question" placeholder="এখানে প্রশ্ন লেখো...">
+<button class="send" onclick="askAI()">Send ➤</button>
+</div>
+
+<script>
+let current="0",previous=null,op=null;
+let fresh=false;
+
+function show(){
+ document.getElementById("display").innerText=current;
+}
+function number(n){
+ if(fresh){current=n;fresh=false}
+ else current=current==="0"?n:current+n;
+ show();
+}
+function decimal(){
+ if(fresh){current="0.";fresh=false}
+ else if(!current.includes("."))current+=".";
+ show();
+}
+function clearAll(){
+ current="0";previous=null;op=null;
+ fresh=false;show();
+}  
+function back(){
+ current=current.length>1?current.slice(0,-1):"0";
+ show();
+}
+function operator(o){
+ previous=Number(current);
+ op=o;fresh=true;
+}
+function calculate(){
+ if(op===null||previous===null)return;
+ let a=previous,b=Number(current),r=0;
+ if(op==="+")r=a+b;
+ if(op==="-")r=a-b;
+ if(op==="*")r=a*b;
+ if(op==="/"){
+ if(b===0){current="Error";show();op=null;return}
+ r=a/b;
+ }
+ current=String(Number(r.toFixed(10)));
+ previous=null;op=null;fresh=true;show();
+}
+function percent(){
+ current=String(Number(current)/100);show();
+}
+
+function askAI(){
+ let q=document.getElementById("question").value.trim();
+ let a=document.getElementById("answer");
+ if(!q)return;
+ if(q.includes("2+2")||q.includes("২+২"))
+ a.innerText="উত্তর: ৪। খুব সহজ!";
+ else if(q.toLowerCase().includes("ai")||q.includes("এআই"))
+ a.innerText="AI মানে Artificial Intelligence বা কৃত্রিম বুদ্ধিমত্তা।";
+ else
+ a.innerText="আমি এখন পরীক্ষামূলক Assistant। পরে আসল AI যুক্ত করব!";
+ document.getElementById("question").value="";
+}
+</script>
+
+</html>
+</body>
+
+
+
+
+
+
